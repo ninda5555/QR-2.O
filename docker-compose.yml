@@ -1,0 +1,55 @@
+# 100% Commercial-Resale-Safe Open Source Stack:
+# - PostgreSQL 16 (PostgreSQL License - Permissive)
+# - Activepieces (MIT License - Permissive, free to white-label & sell to restaurants)
+# - EmberPOS RMS + Super Billing App (Owned by you, MIT)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: rms_db
+      POSTGRES_USER: rms_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rms_local_password_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rms_user -d rms_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: rms-redis
+    restart: unless-stopped
+
+  activepieces:
+    image: ghcr.io/activepieces/activepieces:latest
+    container_name: rms-activepieces
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8080:80"
+    environment:
+      - AP_EXECUTION_MODE=UNSANDBOXED
+      - AP_FRONTEND_URL=${AP_FRONTEND_URL:-http://localhost:8080}
+      - AP_DB_TYPE=POSTGRES
+      - AP_POSTGRES_HOST=postgres
+      - AP_POSTGRES_PORT=5432
+      - AP_POSTGRES_DATABASE=rms_db
+      - AP_POSTGRES_USERNAME=rms_user
+      - AP_POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-rms_local_password_change_me}
+      - AP_REDIS_HOST=redis
+      - AP_ENCRYPTION_KEY=${AP_ENCRYPTION_KEY:-change-this-32-char-encryption-key}
+      - AP_JWT_SECRET=${AP_JWT_SECRET:-change-this-jwt-secret-value-here}
+
+volumes:
+  pg_data:

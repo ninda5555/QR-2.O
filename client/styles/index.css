@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "./reactbits.css";
+
+@theme {
+  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-obsidian: #050608;
+  --color-carbon: #0b0e12;
+  --color-champagne: #e5c178;
+  --color-cream: #f6e2b3;
+  --color-ivory: #fbf9f4;
+  --color-pewter: #9ca3af;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #050608;
+    color: #fbf9f4;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(229, 193, 120, 0.3);
+    color: #fbf9f4;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-architect {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Custom hairline glass panel */
+.atelier-glass {
+  background: rgba(11, 14, 18, 0.78);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(229, 193, 120, 0.16);
+}
+
+.atelier-card {
+  background: linear-gradient(160deg, rgba(20, 24, 30, 0.9) 0%, rgba(10, 12, 16, 0.96) 100%);
+  border: 1px solid rgba(229, 193, 120, 0.14);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 193, 120, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 193, 120, 0.42);
+}
+
+/* Thermal 80mm Receipt & QR Standee Print Mode */
+.print-stage {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #root {
+    display: none !important;
+  }
+  .print-stage {
+    display: block !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-family: var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

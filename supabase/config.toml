@@ -1,0 +1,21 @@
+# Supabase configuration matching live project emberpos-prod (ref: yqlwyucduziscffoqnwd)
+project_id = "emberpos-prod"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[functions.emberpos-api]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/emberpos-api/index.ts"

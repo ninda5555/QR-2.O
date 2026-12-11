@@ -1,0 +1,45 @@
+{
+  "name": "rms-super-billing",
+  "version": "1.0.0",
+  "description": "Free Self-Hosted AI-Ready Restaurant Management System, Super Billing POS, KDS, QR Ordering, Razorpay Verification, and Modular n8n Workflows",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/e2e.test.mjs",
+    "setup": "node scripts/setup-restaurant.mjs",
+    "backup": "node scripts/backup.mjs",
+    "restore": "node scripts/restore.mjs"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
+    "bcryptjs": "^3.0.3",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "qrcode": "^1.5.4",
+    "razorpay": "^2.9.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "^23.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^6.2.0",
+    "@netlify/vite-plugin": "^3.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}
